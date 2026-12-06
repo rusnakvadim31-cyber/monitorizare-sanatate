@@ -1,0 +1,29 @@
+@startuml
+title Diagrama cazurilor de utilizare - Monitorizare sănătate
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #3F5B4A
+}
+actor "Utilizator" as U
+actor "Dispozitiv wearable" as W
+
+rectangle "Aplicația Monitorizare sănătate" {
+  usecase "Vizualizare Dashboard" as UC1
+  usecase "Vizualizare recomandare" as UC2
+  usecase "Vizualizare pași" as UC3
+  usecase "Vizualizare somn" as UC4
+  usecase "Sincronizare date" as UC5
+  usecase "Sincronizare manuală\n(pe computer)" as UC6
+  usecase "Modificare setări" as UC7
+}
+
+U --> UC1
+U --> UC3
+U --> UC4
+U --> UC6
+U --> UC2
+U --> UC7
+W --> UC5
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+title Diagrama de activitate - sincronizarea datelor cu dispozitivul wearable
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #3F5B4A
+}
+
+|Dispozitiv wearable|
+start
+:Ceasul se conectează la telefon;
+:Trimite pași și date despre somn;
+
+|Aplicația pe telefon|
+:Primește datele;
+if (Date valide?) then (nu)
+  :Sincronizare oprită;
+  stop
+else (da)
+  |Server|
+  :Trimite pe server (HTTPS) și salvează;
+  :Trimite confirmarea;
+  |Aplicația pe telefon|
+  :Afișează ora ultimei sincronizări;
+endif
+stop
+
+|Aplicația pe computer|
+start
+:Utilizatorul apasă Sincronizează;
+:Cere datele de pe server;
+|Server|
+:Trimite cele mai noi date;
+|Aplicația pe computer|
+:Actualizează Dashboard;
+:Afișează ora ultimei sincronizări;
+stop
+@enduml
